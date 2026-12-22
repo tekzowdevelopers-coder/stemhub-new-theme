@@ -143,12 +143,12 @@ FAQ = [("What after-school STEM programs do you offer?","Robotics, Coding, AI, E
 
 BRANCHES = [
  dict(name="Electronic City", badge="Head office", city="Electronic City, Bengaluru, Karnataka", address="",
-      phones=[PHONE], hours="After school & weekends", note="Robotics, Coding, AI, IoT & AR/VR"),
+      phones=[PHONE], hours="After school & weekends", note="Robotics, Coding, AI, IoT & AR/VR", img="centre-ecity"),
  dict(name="RR Nagar", badge="Branch", city="RR Nagar, Bengaluru, Karnataka", address="",
-      phones=[PHONE], hours="Call to book a free centre visit", note="Robotics, AI & Coding · Ages 5+ · Certificate"),
+      phones=[PHONE], hours="Call to book a free centre visit", note="Robotics, AI & Coding · Ages 5+ · Certificate", img="centre-rrnagar"),
  dict(name="Hosur", badge="Branch", city="Hosur, Tamil Nadu",
       address="2nd Floor, Plot 15, Nandhavanam Phase 1, Hello Kids Preschool, near Venkateshwara Temple, Gokul Nagar, Hosur, Tamil Nadu",
-      phones=["+91 73972 96153", PHONE], hours="Every Saturday & Sunday", note="Robotics, AI & Coding · Ages 5+"),
+      phones=["+91 73972 96153", PHONE], hours="Every Saturday & Sunday", note="Robotics, AI & Coding · Ages 5+", img="centre-hosur"),
 ]
 def maplink(b): return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(b["address"] or f'Tekzow STEMHub {b["city"]}')
 def tel(p): return "tel:" + p.replace(" ", "")
@@ -383,7 +383,7 @@ def centres(bg="bg-smoke"):
     cards = ""
     for i, b in enumerate(BRANCHES):
         ph = "".join(f'<li>{ic("phone")}<a href="{tel(p)}">{p}</a></li>' for p in b["phones"])
-        cards += f'''<article class="centre rv rv-d{i}"><span class="badge">{b["badge"]}</span><div class="pin">{ic("pin")}</div>
+        cards += f'''<article class="centre rv rv-d{i}"><div class="cimg">{media(b["img"], "m-robotics", "pin", "Kids learning at Tekzow STEMHub " + b["name"])}<span class="badge">{b["badge"]}</span></div><div class="pin">{ic("pin")}</div>
   <h3>{b["name"]}</h3><p class="addr">{b["address"] or b["city"]}</p><div class="note">{b["note"]}</div>
   <ul><li>{ic("clock")}<span>{b["hours"]}</span></li>{ph}</ul>
   <div class="acts"><a class="btn btn-sm" href="#book-demo" data-demo data-centre="{b["name"]}">Book demo</a><a class="btn btn-sm btn-ghost" href="{maplink(b)}" target="_blank" rel="noopener">Directions</a></div></article>'''
@@ -507,7 +507,7 @@ def about():
             ("coding","code","Coding & AI Lab",["Scratch & Python setup","AI learning tools","Student coding stations"]),
             ("iot","chip","Electronics & IoT Lab",["Circuit & component kits","IoT device models","Real-world experiments"]),
             ("arvr","vr","AR / VR Innovation Lab",["AR/VR learning modules","3D design tools","Immersive learning"])]
-    lc = "".join(f'<div class="lab rv rv-d{i%3}"><div class="ico" style="background:{TK[k]["color"]}">{ic(icn)}</div><h3>{n}</h3><ul>{"".join(f"<li>{x}</li>" for x in it)}</ul></div>' for i,(k,icn,n,it) in enumerate(labs))
+    lc = "".join(f'<div class="lab rv rv-d{i%3}"><div class="limg">{media(k, "m-"+k, icn, n)}</div><div class="ico" style="background:{TK[k]["color"]}">{ic(icn)}</div><h3>{n}</h3><ul>{"".join(f"<li>{x}</li>" for x in it)}</ul></div>' for i,(k,icn,n,it) in enumerate(labs))
     vals = [("hand","Hands-on, always","Children learn by building robots, coding apps and exploring circuits."),
             ("award","Expert trainers","Certified, experienced trainers who explain with patience."),
             ("shield","Safe & supportive","A friendly space where kids feel confident to experiment."),
@@ -540,7 +540,8 @@ def programs():
                 "Explore Tekzow STEMHub programs: STEM & Robotics, Coding & AI, Electronics & IoT and AR/VR, at centres and live online for ages 5+.", "programs.html") + nav("programs") + page_top(
         "Programs", tag("Programs","layers"), 'Programs for every <span class="grad-text">young innovator</span>',
         "Hands-on Robotics, Coding, AI, Electronics and AR/VR for ages 5 and up, after school, on weekends, live online or in your child's school.",
-        extra=f'<div class="btn-row" style="justify-content:center;margin-top:30px"><a class="btn" href="#book-demo" data-demo>Book a free demo {ic("arrow","arr")}</a><a class="btn btn-ghost" href="#levels">Find my child\'s level</a></div>') + f'''
+        slot="about", cls="m-robotics", icon="layers",
+        extra=f'<div class="btn-row" style="margin-top:30px"><a class="btn" href="#book-demo" data-demo>Book a free demo {ic("arrow","arr")}</a><a class="btn btn-ghost" href="#levels">Find my child\'s level</a></div>') + f'''
 <section class="sec"><div class="wrap">{bento()}</div></section>
 <section class="sec bg-smoke" id="levels"><div class="wrap">{finder()}</div></section>
 <section class="sec"><div class="wrap"><div class="head">{tag("How it works","rocket")}<h2>From first visit to first robot</h2></div>{journey()}</div></section>
@@ -616,7 +617,7 @@ def contact():
     return head("Admissions & Contact | Tekzow STEMHub Bengaluru & Hosur",
                 "Apply for STEMHub classes, book a free demo, or visit us at Electronic City, RR Nagar (Bengaluru) or Hosur.", "registration.html", ld=True) + nav("contact") + page_top(
         "Contact", tag("Admissions & contact","phone"), 'Let\'s get your child <span class="grad-text">building</span>',
-        "Apply for a seat, book a free demo class, or just ask us anything. We're happy to help.") + f'''
+        "Apply for a seat, book a free demo class, or just ask us anything. We're happy to help.", slot="online", cls="m-navy", icon="phone") + f'''
 <section class="sec"><div class="wrap split" style="align-items:start">
   <div class="rv">{tag("Reach us","phone")}<h2>Talk to the STEMHub team</h2>
     <p class="lead">Classes run after school and on weekends at our three centres, and live online.</p>
