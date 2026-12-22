@@ -1,0 +1,8 @@
+# Redirect old page names to the redesigned ones (Apache)
+Redirect 301 "/STEM&Robotics-tekzowstemhub.html" /robotics.html
+Redirect 301 "/Coding&AI-tekzowstemhub.html" /coding-ai.html
+Redirect 301 "/Eectronic&IOT-tezowstemhub.html" /electronics-iot.html
+Redirect 301 "/Electronics&IoT-tekzowstemhub.html" /electronics-iot.html
+Redirect 301 "/AR&VR-tekzowstemhub.html" /ar-vr.html
+Redirect 301 "/ARVR-tekzowstemhub.html" /ar-vr.html
+Redirect 301 /stemhub.html /programs.html
